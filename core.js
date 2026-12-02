@@ -301,7 +301,7 @@ const postCard=p=>HID.has(key("post",p.id))?"":`<article class="fp"><div class="
 const listingCard=l=>HID.has(key("listing",l.id))?"":`<article class="card"><div class="top"><div class="ic ${l.category}">${ICON[l.category]}</div><div><h3>${esc(l.title)}</h3><span class="tag t-${l.category}">${CATS[l.category]}</span><span class="tag ${cityClass(l.city)}">📍 ${l.city}</span></div></div><p>${esc(l.description)}</p>${attsHtml(l.attachments)}<div class="row"><span class="price">$ ${esc((l.price||"").replace(/^\$/,""))}</span><span style="color:#6b7280">👤 ${esc(l.contact_name)}</span></div><div style="margin-top:10px"><a class="phone" href="tel:${esc(l.phone)}">📞 ${esc(l.phone)}</a></div>${actionBar("listing",l)}</article>`;
 const newsCard=n=>`<article class="ncard"><div class="nimg c-${esc((n.tag||"").toLowerCase())}" style="${n.image?`--img:url(${esc(n.image)})`:""}"><span class="a">${esc(n.tag)}</span><span class="b">${esc(n.source)}</span></div><div class="nbody"><div class="date">📅 ${new Date(n.date).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</div><h3>${esc(n.title)}</h3><p>${esc(n.excerpt)}</p><a href="${esc(n.url||"#")}" target="_blank" rel="noopener">Read full article ↗</a></div></article>`;
 function setAuthed(){
-  const on=LIVE?!!USER:/[?&]feed=1/.test(location.search);
+  const on=LIVE?!!USER:/[?&]feed=1|#feed/.test(location.search+location.hash);
   document.documentElement.classList.toggle("authed",on);
 }
 async function boot(pageRender){
